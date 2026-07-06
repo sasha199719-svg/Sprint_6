@@ -1,0 +1,25 @@
+import pytest
+
+from data.data import BASE_URL
+from pages.main_page import MainPage
+
+
+class TestNavigation:
+
+    def test_scooter_logo(self, driver):
+
+        page = MainPage(driver)
+        page.open()
+        page.click_top_order_button()
+        page.click_scooter_logo()
+
+        assert driver.current_url == BASE_URL
+
+    def test_yandex_logo(self, driver):
+
+        page = MainPage(driver)
+        page.open()
+        page.click_yandex_logo()
+        page.switch_to_new_window()
+
+        assert "dzen.ru" in driver.current_url

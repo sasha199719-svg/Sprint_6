@@ -1,8 +1,6 @@
 import pytest
-
 from data.data import BASE_URL
 from pages.main_page import MainPage
-
 
 class TestNavigation:
 
@@ -13,7 +11,7 @@ class TestNavigation:
         page.click_top_order_button()
         page.click_scooter_logo()
 
-        assert driver.current_url == BASE_URL
+        assert page.get_current_url() == BASE_URL
 
     def test_yandex_logo(self, driver):
 
@@ -22,4 +20,5 @@ class TestNavigation:
         page.click_yandex_logo()
         page.switch_to_new_window()
 
-        assert "dzen.ru" in driver.current_url
+        assert "dzen.ru" in page.get_current_url()
+        

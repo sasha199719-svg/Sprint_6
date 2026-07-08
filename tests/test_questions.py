@@ -1,4 +1,5 @@
 import pytest
+import allure
 
 from selenium.webdriver.common.by import By
 
@@ -6,7 +7,7 @@ from pages.main_page import MainPage
 from data.data import BASE_URL
 from data.data import FAQ_DATA
 
-
+@allure.title("Проверка отображения ответа на вопрос в разделе FAQ")
 @pytest.mark.parametrize("question_id, answer_id, expected_text",FAQ_DATA)
 def test_faq(driver, question_id, answer_id, expected_text):
 
